@@ -7,7 +7,7 @@ import { useRitual, EscolherComprimento } from "./ritual";
 import { Situacao } from "./topo";
 
 // A primeira da lista abre a página.
-const PRIMEIRA = "a-poderosa";
+const PRIMEIRA = "a-equilibrada";
 const JEITOS = SERVICOS.filter((s) => s.adjetivo && s.foto).sort((a, b) => Number(b.id === PRIMEIRA) - Number(a.id === PRIMEIRA));
 const INICIAL = 0;
 // Sobe a foto quando sobra muito fundo acima da cabeça, para a palavra ficar sempre na mesma altura.

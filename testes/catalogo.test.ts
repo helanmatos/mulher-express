@@ -46,8 +46,11 @@ test("origem vinda da URL é limpa", () => {
 
 test("horário no fuso do Rio", () => {
   assert.equal(situacao(sp("2026-12-26T10:00:00")).aberto, true); // sábado
-  assert.equal(situacao(sp("2026-12-26T20:00:00")).texto, "Fechado, abre segunda às 9h");
-  assert.equal(situacao(sp("2026-12-27T12:00:00")).texto, "Fechado, abre amanhã às 9h"); // domingo
+  assert.equal(situacao(sp("2026-12-26T20:00:00")).texto, "Fechado, abre amanhã às 10h"); // domingo especial
+  assert.equal(situacao(sp("2026-12-27T12:00:00")).texto, "Aberto agora, até 18h");
+  assert.equal(situacao(sp("2026-12-31T18:00:00")).texto, "Fechado, abre sábado às 9h"); // fecha em 01/01
+  assert.equal(situacao(sp("2027-01-09T20:00:00")).texto, "Fechado, abre segunda às 9h");
+  assert.equal(situacao(sp("2027-01-10T12:00:00")).texto, "Fechado, abre amanhã às 9h"); // domingo comum
   assert.equal(situacao(sp("2026-12-28T08:59:00")).texto, "Abre hoje às 9h");
   assert.equal(situacao(sp("2026-12-28T19:59:00")).aberto, true);
 });
