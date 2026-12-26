@@ -1,0 +1,26 @@
+{
+  "name": "mulher-express-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3210",
+    "build": "next build",
+    "build:pages": "PAGES=1 NEXT_PUBLIC_BASE=/mulher-express NEXT_PUBLIC_SITE_URL=https://helanmatos.github.io/mulher-express NEXT_PUBLIC_PROVISORIO=1 next build",
+    "start": "next start",
+    "imagens": "node ferramentas/fotos.mjs && node ferramentas/catalogo.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test testes/*.test.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
